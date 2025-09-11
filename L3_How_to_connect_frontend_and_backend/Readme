@@ -1,0 +1,9 @@
+backens-
+1.create backend folder and install empty node application : npm init (create package.json file)
+2.install Express.js : npm install express (node_modules and package-lock.json file create)
+3.create server.js file 
+frontend-
+4.create frontend folder 
+5.install react : npm create vite@latest .
+6.install axios : npm i axios,    Link:https://www.npmjs.com/package/axios
+5.connect backend and frontend
