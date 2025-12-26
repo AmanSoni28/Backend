@@ -56,7 +56,7 @@ userSchema.pre("save", async function(next){            //hash(encrypt) the pass
   next()                                                      //go to next middleware 
 })
 
-userSchema.methods.isPasswordCorrect = async function(password){      //add new method 'isPaasswordCorrect' in userSchema
+userSchema.methods.isPasswordCorrect = async function(password){       //add new method 'isPaasswordCorrect' in userSchema
     return await bcrypt.compare(password,this.password)                //compare user given password with encrypted password, return true/false
 }
 

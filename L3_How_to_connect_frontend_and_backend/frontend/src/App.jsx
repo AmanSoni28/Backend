@@ -165,6 +165,13 @@ export default App
 // // OR allow specific frontend
 // // app.use(cors({ origin: "http://localhost:5173" }));
 
+// OR
+// app.use(cors({
+//   origin: ["http://localhost:5173", "https://myfrontend.com"], // allowed domains
+//   methods: ["GET", "POST", "PUT", "DELETE"],
+//   credentials: true // if you want to send cookies or auth headers
+// }));
+
 // app.get("/api/jokes", (req, res) => {
 //   res.json([
 //     { id: 1, title: "Joke 1", content: "This is joke one." },

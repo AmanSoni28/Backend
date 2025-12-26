@@ -16,7 +16,7 @@ const orderSchema = new mongoose.Schema({
         type: Number,
         require: true
     },
-    costomer: {
+    customer: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User"
     },

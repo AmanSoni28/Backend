@@ -14,8 +14,10 @@ const generateAccessAndRefreshTokens = async (userId)=>{
     // console.log(accessToken);
     const refreshToken = user.generateRefreshToken()
 
-    user.refreshToken = refreshToken                                     
+    user.refreshToken = refreshToken                                               //add refreshToken in user object   
     await user.save({ validateBeforeSave: false})                                  //refreshToken save in DB
+    // console.log(user);
+    
     return {accessToken, refreshToken}
 
    } catch (error) {
@@ -26,7 +28,7 @@ const generateAccessAndRefreshTokens = async (userId)=>{
 }
 
 const registerUser = asyncHandler(async (req, res)=>{
-  //get user details from frotend
+//get user details from frotend
 //validation - not empty
 //check if user already exist : using username, email
 //check for images, check for avatar
@@ -44,12 +46,12 @@ const registerUser = asyncHandler(async (req, res)=>{
 
 //validation - not empty
    if([username,fullName,email,password].some((field) => field?.trim() === "")){                          //some() return true/false
-      throw new ApiError(400, "All fields are required")
+      throw new ApiError(500, "All fields are required")
    }
    
 //check if user already exist : using username, email
    const existedUser = await User.findOne({                                //User.findOne:find the first matching user and return the all detail
-      $or: [{ username }, {email}]                                         //mondoDB operator
+      $or: [{ username }, {email}]                                         //mongoDB operator
    }) 
   //  console.log(existedUser);
 
@@ -60,7 +62,7 @@ const registerUser = asyncHandler(async (req, res)=>{
 
 //check for images, check for avatar
 
-  //  console.log(req.files);                                             //because we add multer middleware so we have access of req.field
+   console.log(req.files);                                             //because we add multer middleware so multer give access of req.files
 
    let avatarLocalPath;
    let coverImageLocalPath;
@@ -81,7 +83,7 @@ const registerUser = asyncHandler(async (req, res)=>{
    const avatar = await uploadOnCloudinary(avatarLocalPath)                                     //upload on cloudinary
   //  console.log(avatar);
    
-   const coverImage = await uploadOnCloudinary(coverImageLocalPath)
+   const coverImage = await uploadOnCloudinary(coverImageLocalPath)      //if coverImageLocalPath not give then cloudinary return empty string  
 
    if(!avatar){
     throw new ApiError(400, " avatar file does not upload on cloudinary ");
@@ -92,7 +94,7 @@ const registerUser = asyncHandler(async (req, res)=>{
     fullName,
     avatar : avatar.url, 
     coverImage : coverImage?.url || "",                                          //if coverImage not upload then empty string
-    email, 
+    email,                                                                       //email : email 
     password,
     username : username.toLowerCase()
   })
@@ -100,8 +102,8 @@ const registerUser = asyncHandler(async (req, res)=>{
   
 
 //remove password and refresh token field from response 
-  const createdUser = await User.findById(user._id).select(                  //mongodb automatic generate '_id'
-    "-password -refreshToken"                                               //select(): By default select all, so we write do not select
+  const createdUser = await User.findById(user._id).select(//mongodb automatic generate '_id', User.findById(user._id) find all the data of user
+    "-password -refreshToken"                                                //select(): By default select all, so we write do not select
   )
   // console.log(createdUser);
   
@@ -159,8 +161,8 @@ const loggedInUser = await User.findById(user._id).select("-password -refreshTok
 
 //send access and referesh token in cookie
 const options = {
-  httpOnly: true,                  //By Default cookie is modify everywhere(fromtend also) but 'httpOnly: true' so only server modify the cookie
-  secure: true
+  httpOnly: true,                  //By Default cookie is modify everywhere(frontend also) but 'httpOnly: true' so only server modify the cookie
+  secure: true                     //Safe from insecure transmission
 }
 
   return res
@@ -174,18 +176,22 @@ const options = {
 } )
 
 const logoutUser = asyncHandler(async (req,res)=>{
+//remove refreshToken from DB
+//clear cookies
    
   await User.findByIdAndUpdate(
     req.user._id,                                                    //we have req.uses because use auth middleware 
   {
     $unset:{                                                          //mongoDB operator
-      refreshtoken: 1                                                 //remove the 'refreshtoken' field from document
+      refreshtoken: 1                                                 //remove the 'refreshtoken' field from document(DB), //1 means remove the field from DB
     }
   },
   {
-    new: true                                                       //new:true :  use to get updated value
+    new: true                                                         //new:true :  use to get updated value
   }
  )
+ console.log(await User.findById(req.user._id));
+ 
 
  const options = {
   httpOnly: true,                  
@@ -244,7 +250,7 @@ const changeCurrentPassword = asyncHandler(async (req, res)=>{
    const {oldPassword, newPassword} = req.body 
 
    const user = await User.findById(req.user?._id)
-   console.log(user);
+  //  console.log(user);
    
    const isPasswordCorrect = await user.isPasswordCorrect(oldPassword)
 
@@ -277,7 +283,7 @@ const updateAccountDetails = asyncHandler(async (req, res)=>{
   const user = await User.findByIdAndUpdate(
     req.user._id,
     {
-      $set:{                                                                          //MongoDB update queries
+      $set:{                                                                          //'set' is MongoDB update queries
         fullName,                                                                     //same as fullName: fullName
         email: email
       }
@@ -358,7 +364,7 @@ const getUserChannelProfile = asyncHandler(async (req, res)=>{
    const channel = await User.aggregate([                                    //aggregate return array
       {
         $match:{
-          username: username?.toLowerCase(),                                                //match 'username' on bases of 'username'
+          username: username?.toLowerCase(),                             //match 'username' on bases of 'username', and return all the details
         }
       },
       {                                                                      //find subsribers
@@ -380,7 +386,7 @@ const getUserChannelProfile = asyncHandler(async (req, res)=>{
       {
         $addFields: {                                                   //add new fields
           subscribersCount: {                                           //add field 'subscribersCount' in user Schema
-            $size: "$subscribers"                                       //count sunscriber
+            $size: "$subscribers"                                       //count subscriber
           },
           channelsSubscribedToCount: {                                  //add field 'channelsSubscribedToCount' in user Schema
             $size: "$subscribedTo"                                      //count subscribed by me
@@ -395,7 +401,7 @@ const getUserChannelProfile = asyncHandler(async (req, res)=>{
         }
       },
       {
-        $project: {                                       //gives output
+        $project: {                                                   //select specific fields to return
             fullName: 1,
             username: 1,
             subscribersCount: 1,
@@ -508,7 +514,65 @@ export {
 // console.log(found);  // true
 
 // <-------------------------------------------------->
-// 'User' create from mongoose so when we want User call the DB 
+// 'User' create from mongoose, so when we want, User call(communicate) the DB 
+
+// <------------------------------------------------->
+// What is $set in MongoDB?
+// The $set operator is used to update a field’s value in a MongoDB document.
+// If the field already exists, $set updates it.
+// If the field does not exist, $set creates it.
+
+// 💡 Syntax
+// db.collection.updateOne(
+//   { <filter> },
+//   { $set: { <field1>: <value1>, <field2>: <value2> } }
+// )
+
+// 🧩 Example
+// Suppose you have a collection users:
+
+// {
+//   "_id": 1,
+//   "name": "Aman",
+//   "email": "aman@gmail.com",
+//   "age": 21
+// }
+
+// Now, you want to update Aman’s age to 22.
+
+// db.users.updateOne(
+//   { name: "Aman" },
+//   { $set: { age: 22 } }
+// )
+
+// ✅ Result:
+
+// {
+//   "_id": 1,
+//   "name": "Aman",
+//   "email": "aman@gmail.com",
+//   "age": 22
+// }
+
+// 📘 If the field doesn’t exist
+
+// Let’s say you want to add a new field status.
+
+// db.users.updateOne(
+//   { name: "Aman" },
+//   { $set: { status: "active" } }
+// )
+
+
+// ✅ Result:
+
+// {
+//   "_id": 1,
+//   "name": "Aman",
+//   "email": "aman@gmail.com",
+//   "age": 22,
+//   "status": "active"
+// }
 
 // <----------------------------------------------------------------------------------------------->
 // 📌 What is Aggregation Pipeline?                     //link: https://www.mongodb.com/docs/manual/core/aggregation-pipeline/ 
@@ -535,7 +599,7 @@ export {
 
 // <------------------------------->
 // 📌 What is $lookup?
-// $lookup is like a JOIN in SQL.
+// $lookup is like a JOIN in SQL. ($lookup = left join)
 // It lets you combine documents from two collections based on a matching field.
 // Useful when your data is split across collections (like orders and customers).
 
@@ -691,4 +755,4 @@ export {
 
 // <----------------------------------------------------------------->
 // _id is a string not origin db id but when use User.findById(_id) then mongoose conver it original db _id and find 
-//line:426, but mongoose give mongoose.Types.ObjectId() to convert original db id
+// line:432, but mongoose give mongoose.Types.ObjectId() to convert original db id, because aggregation work on original db id

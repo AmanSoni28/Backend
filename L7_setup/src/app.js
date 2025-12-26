@@ -4,7 +4,7 @@ import cors from 'cors'
 
 const app = express()
 
-app.use(cors({                                                //app.use() use to apply or configure middleware
+app.use(cors({                                                //app.use() is used to apply middleware and configure settings
     origin: process.env.CORS_ORIGIN,                          //allow to access the data from request from CORS_ORIGIN
     credentials:true
 }))
@@ -16,7 +16,7 @@ app.use(cookieParser())
 
 
 //routes import
-import userRouter from './routes/user.routes.js'
+import userRouter from './routes/user.routes.js' 
 
 // routes Declaration
 app.use("/api/v1/users", userRouter)                //http://localhost:800/api/v1/users controll pass to userRouter
@@ -37,7 +37,7 @@ export {app}
 
 // <------------------------------------------>
 
-// 🔹 What is cookie-parser()?
+// 🔹 What is cookie-parser()?(server User ke browser ke ander ki cookie ko read and set kr paye)
 // cookie-parser is a middleware in Express that helps your server read cookies from the browser.
 
 // 🔹 Cookie in simple words:

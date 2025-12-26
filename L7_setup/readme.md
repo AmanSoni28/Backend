@@ -1,4 +1,4 @@
-model Link:https://app.eraser.io/workspace/YtPqZ1VogxGy1jzIDkzj
+model Link: https://app.eraser.io/workspace/YtPqZ1VogxGy1jzIDkzj
 Hitesh Sir Github link : https://github.com/hiteshchoudhary/chai-backend
 
 <------------------------- L7 : How to setup a professional backend project --------------------------------------------->
@@ -190,13 +190,13 @@ Redirection messages (300 – 399)
 Client error responses (400 – 499)
 Server error responses (500 – 599)
 
-100-Continue 
-102-Processing
-200-OK
-201-Created 
-202-Accepted
-307-Temporary Redirect 
-308-Permanet Redirect
+100->Continue 
+102->Processing
+200->OK
+201->Created 
+202->Accepted
+307->Temporary Redirect 
+308->Permanet Redirect
 400->Bad Request 
 401->Unauthorized 
 402->Payment Request 

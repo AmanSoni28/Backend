@@ -37,7 +37,7 @@ const videoSchema = new Schema(
     },    
 },{timestamps: true})
 
-videoSchema.plugin(mongooseAggregatePaginate)                     //plugin 'mongooseAggregatePaginate', now able to write aggregate quiry
+videoSchema.plugin(mongooseAggregatePaginate)            //plugin 'mongooseAggregatePaginate', now able to write aggregate quiry with pagination
 
 
 

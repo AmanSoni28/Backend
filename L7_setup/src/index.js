@@ -31,7 +31,7 @@ import { DB_NAME } from "./constants.js";
 import express from "express"
 import dotenv from 'dotenv'
 dotenv.config({path:'./.env'});  
-const app = express()
+const app = express();
 ;(async ()=>{
     try {
         await mongoose.connect(`${process.env.MONGODB_URI}/${DB_NAME}`)

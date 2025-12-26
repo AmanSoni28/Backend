@@ -13,6 +13,8 @@ cloudinary.config({
 
  //using multer user uploaded file save in local server and here take the localFilePath from local server and upload on clodinary
  const uploadOnCloudinary = async (localFilePath)=>{
+    console.log(localFilePath);
+    
     try {
         if(!localFilePath)  return null;
         

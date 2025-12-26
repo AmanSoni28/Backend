@@ -41,7 +41,7 @@ const github = {
 }
 
 app.get('/', (req, res) => {       //get have a string(route) and a callback
-  res.send('Hello World!')        //send response "Hello World!" 
+  res.send('Hello World!')         //send response "Hello World!" 
 })
 
 app.get('/twitter', (req, res)=>{
@@ -64,7 +64,7 @@ app.get("/github", (req, res)=>{
 // })
 
 app.listen(process.env.PORT, () => {              //listen at port : localhost:4000
-  console.log(`Example app listening on port ${port}`)
+  console.log(`Example app listening on port ${process.env.PORT}`)
 })
 
 

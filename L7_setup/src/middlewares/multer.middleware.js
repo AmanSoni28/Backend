@@ -21,35 +21,47 @@ export const upload = multer({ storage: storage })
 
 
 // <-----------------------notes--------------------->
-// 🔹 What is happening?
-// We are telling Multer (a file upload library for Node.js) where and how to save uploaded files on our server.
+// This code sets up file storage configuration using the multer package in Node.js — which is commonly used to handle file uploads (like images, PDFs, etc.) in Express apps.
 
-// 🔹 Step-by-step explanation
+// Let’s break it down step by step 👇
 
-// multer.diskStorage()
+// 1. Importing and configuring multer storage
 
-// Creates a storage engine that decides:
-// Where to save the file.
-// What name to give the file.
+// const storage = multer.diskStorage({
 
-// destination function
+// multer.diskStorage() tells multer to store uploaded files on the disk (your local filesystem), rather than in memory or on cloud storage.
 
-// destination: function (req, file, cb) {
+// 2. destination function
+
+// destination: function(req, file, cb) {
 //   cb(null, "./public/temp")
-// }
+// },
 
-// req → request object (info about request).
-// file → info about the uploaded file (like name, type, size).
-// cb → callback function used by multer.
-// 👉 This says: "Save the uploaded file inside the folder ./public/temp".
+// This function decides where to store the uploaded files.
 
-// filename function
-// filename: function (req, file, cb) {
+// It takes three parameters:
+// req → the HTTP request
+// file → the uploaded file object (contains details like filename, MIME type, etc.)
+// cb → a callback function to signal multer what to do next.
+
+// cb(null, "./public/temp") means:
+// null → no error
+// "./public/temp" → save the uploaded file inside the public/temp folder (relative to your project root).
+
+// 3. filename function
+
+// filename: function(req, file, cb) {
 //   cb(null, file.originalname)
 // }
 
-// file.originalname = the original name of the file (e.g., photo.png).
-// 👉 This says: "Save the file with its original name".
+// This decides what the uploaded file’s name will be once saved.
+// file.originalname → keeps the file’s original name from the user’s computer.
+// Example:
+// If a user uploads photo.png, it will be saved as ./public/temp/photo.png.
+
+// 4. Putting it together
+// This storage object is later passed to multer like this:
+// const upload = multer({ storage: storage });
 
 // <------------------------------------->
 // 🔹 What is Multer?   (link : https://www.npmjs.com/package/multer)
@@ -64,3 +76,5 @@ export const upload = multer({ storage: storage })
 // ✅ In simple words:
 // Multer is like a postman for files 🚚.
 // When a user sends an image/video/file to your server, Multer picks it up, unpacks it, and gives it to your Express app so you can store or use it.
+
+

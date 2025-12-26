@@ -18,7 +18,7 @@ import {verifyJWT} from '../middlewares/auth.middleware.js'
 
 const router = Router()                  
 
-router.route("/register").post(
+router.route("/register").post(                                             //http://localhost:8000/api/v1/users/register
     upload.fields([    //multer middleware use to accept files, when avatar and coverImage file comes save in local server(save in public/temp),
         {
             name : "avatar",

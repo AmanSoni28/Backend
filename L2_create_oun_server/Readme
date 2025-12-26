@@ -19,6 +19,8 @@ Used to build APIs, servers, real-time apps.
 👉 So, think of Node.js as a tool that lets JavaScript work like Python or Java, but for building servers and backend applications.
 
 <----------------------Expressjs, Link: https://expressjs.com/------------------------->
+Express.js is a lightweight and flexible Node.js framework used to build web applications and RESTful APIs efficiently by handling routing, middleware, and HTTP requests.
+
 👉 Express.js is like a helper framework for Node.js.
 Node.js can already create servers, but it’s a bit complicated (you have to write a lot of code).
 Express.js makes it super easy and faster to build web servers and APIs using Node.js.

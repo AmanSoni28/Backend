@@ -1,5 +1,5 @@
 1.npm init
-2.npm i mpngoose : Link : https://mongoosejs.com/
+2.npm i mongoose : Link : https://mongoosejs.com/
 3.create models folder and todos folder 
 4.create 'user.models.js' for making the model(Schema) of user(register) 
 5.create todo.models.js for making the model(Schema) of todo

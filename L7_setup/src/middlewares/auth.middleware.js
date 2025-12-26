@@ -2,20 +2,19 @@ import { ApiError } from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import jwt from 'jsonwebtoken'
 import { User } from "../models/user.model.js";
-import { loginUser } from "../controllers/user.controller.js";
 
 export const verifyJWT = asyncHandler(async (req, res, next)=>{
 
     try {
         const token = req.cookies?.accessToken || req.header("Authoriztion")?.replace("Bearer ", "")      //we have req.cookies because in app.js we use cookieParser() middleeware      
-        // console.log(token);                              
+        // console.log(req.cookies);                              
         
     
         if(!token){
             throw new ApiError(401, "Unauthorized request")
         }
     
-        const decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET)                //for verify we pass token as well as secret key
+        const decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET)              //for verify we pass token as well as secret key
         // console.log(decodedToken);                               //decodedToken: have delails which is provide in accessToken in userSchema
         
     
@@ -25,7 +24,7 @@ export const verifyJWT = asyncHandler(async (req, res, next)=>{
             throw new ApiError(401, "Invaliid Access Token")
         }
     
-        req.user = user;                                      //add req.use in req object 
+        req.user = user;                                      //add req.user in req object 
         next()  
     } catch (error) {
         throw new ApiError(401, "error?.message" || "Invalid Acceess Token")

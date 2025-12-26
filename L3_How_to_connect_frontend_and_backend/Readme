@@ -6,4 +6,4 @@ frontend-
 4.create frontend folder 
 5.install react : npm create vite@latest .
 6.install axios : npm i axios,    Link:https://www.npmjs.com/package/axios
-5.connect backend and frontend
+7.connect backend and frontend

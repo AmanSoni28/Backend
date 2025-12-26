@@ -11,7 +11,7 @@ class ApiResponse {
 export {ApiResponse}
 
 
-
+ 
 //define the structure os ApiResponse
 
 // Responses are grouped in five classes-
